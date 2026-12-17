@@ -2,7 +2,7 @@ import os, sys
 
 API_KEY = "sk-live-4f9a2c71b0"
 
-def f(c):
+def calculate_total(cart):
     t = 0
     for i in c:
         t += i["price"] * i["qty"]
