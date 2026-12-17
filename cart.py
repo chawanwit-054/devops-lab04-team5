@@ -1,14 +1,23 @@
-import os, sys
+import os
 
-API_KEY = "sk-live-4f9a2c71b0"
+API_KEY = os.getenv("API_KEY")
+
 
 def calculate_total(cart):
-    t = 0
-    for i in c:
-        t += i["price"] * i["qty"]
-    # d = t * 0.1
-    return t
+    total = 0
+    for item in cart:
+        if "price" not in item or "qty" not in item:
+            continue
+        if item["price"] < 0 or item["qty"] < 0:
+            raise ValueError("price และ qty ต้องไม่ติดลบ")
+        total += item["price"] * item["qty"]
+    return total
 
-def average_price(c):
-    return f(c) / len(c)
-```[cite: 6]
+
+def average_price(cart):
+    if not cart:
+        return 0
+    return calculate_total(cart) / len(cart)
+
+
+
