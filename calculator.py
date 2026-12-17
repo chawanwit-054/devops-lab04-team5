@@ -21,6 +21,14 @@ def modulo(a, b):
     return a % b
 
 def average(numbers):
-    if not numbers:
-        raise ValueError("list ว่าง")
+    if len(numbers) == 0:
+        raise ValueError("ต้องมีตัวเลขอย่างน้อย 1 ตัว")
     return sum(numbers) / len(numbers)
+
+def factorial(n):
+    if n < 0:
+        raise ValueError("ห้ามใส่เลขติดลบ")
+    result = 1
+    for i in range(1, n + 1):
+        result *= i
+    return result
